@@ -12,6 +12,7 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.outputColor
 container.appendChild(renderer.domElement);renderer.domElement.setAttribute('aria-label','Interactive 3D tropical Christmas coast. Drag to rotate.');
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.075;controls.enablePan=false;controls.minZoom=.65;controls.maxZoom=3;controls.maxPolarAngle=Math.PI*.48;controls.minPolarAngle=.08;controls.autoRotateSpeed=.65;
 const target=new THREE.Vector3(0,.48,0);function reset(){controls.target.copy(target);camera.position.copy(target).add(new THREE.Vector3(14,14,14));camera.zoom=1;camera.updateProjectionMatrix();controls.update();}reset();
+controls.autoRotate=true;
 const hemi=new THREE.HemisphereLight(0xf8fbff,0xc6b69e,2.25);scene.add(hemi);
 const key=new THREE.DirectionalLight(0xfff3dc,3.0);key.position.set(-7,13,7);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:.5,far:32});key.shadow.normalBias=.035;key.shadow.bias=-.0001;key.shadow.radius=3;scene.add(key);
 const fill=new THREE.DirectionalLight(0xe4f6ff,.65);fill.position.set(9,6,-7);scene.add(fill);
@@ -33,4 +34,4 @@ $('rotate').addEventListener('click',()=>{controls.autoRotate=!controls.autoRota
 $('reset').addEventListener('click',()=>{controls.autoRotate=false;$('rotate').setAttribute('aria-pressed','false');reset();});
 function zoom(amount){camera.zoom=THREE.MathUtils.clamp(camera.zoom*amount,controls.minZoom,controls.maxZoom);camera.updateProjectionMatrix();}
 $('zoomIn').addEventListener('click',()=>zoom(1.18));$('zoomOut').addEventListener('click',()=>zoom(1/1.18));
-renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);if(playing){elapsed+=dt;mixer?.update(dt);if(waterMap){waterMap.offset.set(elapsed*.018,elapsed*.010);waterMap.rotation=.017*Math.sin(elapsed*.7);}if(waterMesh)waterMesh.position.y=.006*Math.sin(elapsed*1.7);}controls.update();renderer.render(scene,camera);});
+renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);if(playing){elapsed+=dt;mixer?.update(dt);if(waterMap){waterMap.offset.set(elapsed*.018,elapsed*.010);waterMap.rotation=.017*Math.sin(elapsed*.7);}if(waterMesh)waterMesh.position.y=.006*Math.sin(elapsed*1.7);}controls.update(dt);renderer.render(scene,camera);});

@@ -20,8 +20,8 @@ For offline use, obtain `three@0.170.0` from npm, copy `node_modules/three/build
 - Procedural caustic texture embedded in GLB, with moving UVs and mild surface movement in the web viewer.
 - Christmas cottage, fir ornaments and gifts, tropical plants, striped umbrella and chairs.
 - Santa in a summer outfit, walking toward a child, gifting, and returning in a 12-second loop. Animation is baked into GLB node tracks; the model opens in Blender and other glTF viewers. The delivered gift appears at the handover. Water movement is web-only.
-- Pause, rotate, reset ISO, zoom, and GLB link. Respects reduced-motion preference for initial playback.
-- White page, restrained color, uppercase branding. Terminal Grotesque is requested in CSS but the font itself is not bundled; add a licensed WOFF2 and enable the commented font-face rule in style.css. Otherwise the system fallback is used.
+- Automatic rotation is enabled by default. Use ROTATE to toggle it, or ISO to stop rotation and restore the isometric view. Pause and zoom remain available. The model is loaded internally and has no public download link in the interface. Respects reduced-motion preference for initial character and water playback.
+- White page, restrained color, uppercase branding. Futura matches the personal portfolio CSS. The @font-face rule references the existing webfont hosted on the personal website; no font binary is bundled. If the remote host or cross-origin request fails, the browser uses the fallback font stack. Use the remote font only where your webfont licence permits. Company and personal website links are in the footer; the header brand also links to Vixtorlab LTD. External links open in a new tab. The existing design-reference PNG is unchanged.
 
 ## Deploy
 Upload `index.html`, `style.css`, `main.js` and the `assets/` folder to a static host (e.g. GitHub Pages, Render Static Site or Netlify). There is no backend or build step. Keep paths relative. On Render, select Static Site, leave build command empty if supported (otherwise use `echo ready`), and set publish directory to `.`.
