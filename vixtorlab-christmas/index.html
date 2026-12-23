@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
+<title>Vixtorlab / DataEspresso — Tropical Christmas</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main>
+  <header class="top"><span>VIXTORLAB / DATAESPRESSO</span><span class="edition">SCENARIO 01 &nbsp; / &nbsp; CHRISTMAS 2026</span></header>
+  <section class="stage" id="stage" aria-label="Interactive isometric tropical Christmas diorama">
+    <img id="reference" src="assets/design-reference.png" alt="Concept reference for the tropical Christmas coast" />
+    <div id="viewport"></div><p id="loading" role="status">LOADING 3D SCENARIO …</p>
+    <div class="stage-id">01 / TROPICAL COAST</div>
+    <div class="controls" aria-label="Scene controls">
+      <button id="play" title="Pause or play the animation" aria-pressed="true">Ⅱ <span>PAUSE</span></button>
+      <button id="rotate" aria-pressed="false" title="Toggle automatic rotation">↻ <span>ROTATE</span></button>
+      <button id="reset" title="Reset the isometric camera">⌖ <span>ISO</span></button>
+      <button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+    </div>
+  </section>
+  <section class="greeting"><p class="brand">VIXTORLAB / DATAESPRESSO</p><i></i><h1>WISH YOU MERRY CHRISTMAS!</h1><p class="subtitle">A little tropical escape for the festive season.</p></section>
+  <footer><span id="hint">DRAG TO ORBIT &nbsp; / &nbsp; SCROLL TO ZOOM</span><a href="assets/christmas-coast.glb" download>GLB MODEL ↓</a></footer>
+</main>
+<script type="module" src="main.js"></script>
+<script>setTimeout(()=>{const el=document.getElementById('loading');if(!document.body.classList.contains('ready')) el.textContent='3D NOT LOADED · CONCEPT IMAGE SHOWN · CHECK CONNECTION OR LOCAL SERVER';},15000);</script>
+</body></html>
